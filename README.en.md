@@ -13,10 +13,6 @@
   Web password manager: organize your credentials by category, generate strong passwords and find any account instantly.
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/status-in%20development-orange" alt="Status: in development">
-</p>
-
 > [!WARNING]
 > **Work in progress.** Passwords are currently stored unencrypted. Do not use it with real passwords until encryption is implemented.
 
@@ -57,3 +53,7 @@ The logo and visual identity were created with the help of AI.
 ## Author
 
 Pablo Ubieto Foncillas ([@PabloUbieto](https://github.com/PabloUbieto))
+
+## License
+
+The original code of this project is released under the [MIT license](LICENSE). The server (REST API and database) is based on the skeleton provided in the course and is not covered by this license.
