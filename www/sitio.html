@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<!-- ========================================== -->
+<!-- Pass Saver - Formulario de nuevo sitio (estructura) -->
+<!-- Formulario para añadir un sitio a una categoría -->
+<!-- ========================================== -->
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuevo sitio · Pass Saver</title>
+
+    <link rel="icon" href="img/iconos/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <script src="js/api.js" defer></script>
+    <script src="js/sitio.js" defer></script>
+
+</head>
+
+<body class="pagina-sitio">
+
+    <!-- Barra superior -->
+    <header class="barra-superior">
+
+        <div class="logo">
+            <img src="img/iconos/logo.svg" alt="" class="logo-imagen">
+            <span class="logo-nombre">Pass Saver</span>
+        </div>
+
+        <a href="index.html" class="enlace-volver">
+            <img src="img/iconos/volver.svg" alt="">
+            <span>Volver a los sitios</span>
+        </a>
+
+    </header>
+
+    <!-- Contenido -->
+    <main class="contenido-formulario">
+
+        <div class="ruta">
+            <span>Categorías</span>
+            <span id="ruta-categoria"></span>
+        </div>
+
+        <h1 class="titulo-pagina">Nuevo sitio</h1>
+
+        <div class="disposicion-formulario">
+
+            <form id="formulario-sitio" class="caja-formulario" novalidate>
+
+                <div class="campo">
+                    <label for="campo-nombre">Nombre <span class="obligatorio">*</span></label>
+                    <input type="text" id="campo-nombre" placeholder="Ejemplo: Instagram">
+
+                    <!-- Vacío porque sitio.js escribe aquí el error si el nombre está vacío -->
+                    <p id="error-nombre" class="mensaje-error"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="campo-url">URL</label>
+                    <input type="url" id="campo-url" placeholder="https://...">
+                </div>
+
+                <div class="campo">
+                    <label for="campo-usuario">Usuario <span class="obligatorio">*</span></label>
+                    <input type="text" id="campo-usuario" placeholder="Ejemplo: pablo.dev">
+
+                    <!-- Vacío porque sitio.js escribe aquí el error si el usuario está vacío -->
+                    <p id="error-usuario" class="mensaje-error"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="campo-contrasena">Contraseña <span class="obligatorio">*</span></label>
+                    <input type="password" id="campo-contrasena">
+
+                    <!-- Vacío porque sitio.js escribe aquí el error si la contraseña está vacía -->
+                    <p id="error-contrasena" class="mensaje-error"></p>
+                </div>
+
+                <div class="campo">
+                    <label for="campo-descripcion">Descripción</label>
+                    <textarea id="campo-descripcion" rows="3" placeholder="Notas opcionales"></textarea>
+                </div>
+
+                <div class="formulario-pie">
+                    <p class="nota-campos-obligatorios"><span class="obligatorio">*</span> Campos obligatorios</p>
+                    <a href="index.html" class="boton-secundario">Cancelar</a>
+                    <button type="submit" class="boton-principal">Guardar sitio</button>
+                </div>
+
+            </form>
+
+            <!-- Panel lateral: generador y consejos -->
+            <div class="panel-lateral">
+
+                <section class="caja-panel">
+
+                    <div class="panel-cabecera">
+                        <h2>Generador</h2>
+                        <span id="texto-longitud" class="contador">16 car.</span>
+                    </div>
+
+                    <label for="control-longitud">Longitud</label>
+                    <input type="range" id="control-longitud" class="control-longitud" min="8" max="32" value="16">
+
+                    <label class="opcion">
+                        <input type="checkbox" id="opcion-mayusculas" class="casilla" checked>
+                        <span>Mayúsculas (A-Z)</span>
+                    </label>
+
+                    <label class="opcion">
+                        <input type="checkbox" id="opcion-numeros" class="casilla" checked>
+                        <span>Números (0-9)</span>
+                    </label>
+
+                    <label class="opcion">
+                        <input type="checkbox" id="opcion-simbolos" class="casilla" checked>
+                        <span>Símbolos (!@#$)</span>
+                    </label>
+
+                    <button type="button" id="boton-generar" class="boton-principal boton-generar">
+                        <img src="img/iconos/generar.svg" alt="">
+                        <span>Generar contraseña</span>
+                    </button>
+
+                </section>
+
+                <section class="caja-panel">
+                    <h2>Consejos</h2>
+
+                    <ul class="lista-consejos">
+                        <li>Usa al menos 12 caracteres.</li>
+                        <li>Mezcla mayúsculas, números y símbolos.</li>
+                        <li>No repitas contraseñas entre sitios.</li>
+                    </ul>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

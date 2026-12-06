@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<!-- ========================================== -->
+<!-- Pass Saver - Página principal (estructura) -->
+<!-- Menú de categorías, tabla de sitios y popup -->
+<!-- ========================================== -->
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pass Saver</title>
+
+    <link rel="icon" href="img/iconos/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <script src="js/api.js" defer></script>
+    <script src="js/index.js" defer></script>
+
+</head>
+
+<body class="pagina-principal">
+
+    <!-- Menú lateral -->
+    <div class="menu-lateral">
+
+        <div class="logo">
+            <img src="img/iconos/logo.svg" alt="Logo de Pass Saver" class="logo-imagen">
+
+            <div>
+                <h1 class="logo-nombre">Pass Saver</h1>
+                <p class="logo-subtitulo">Gestor de contraseñas</p>
+            </div>
+
+        </div>
+
+        <div class="menu-cabecera">
+            <h2>Categorías</h2>
+            <span id="contador-categorias" class="contador">0</span>
+        </div>
+
+        <!-- Vacío porque index.js añade aquí las categorías al cargar la página -->
+        <ul id="lista-categorias" class="lista-categorias"></ul>
+
+        <button type="button" id="boton-anadir-categoria" class="boton-anadir-categoria">
+            <img src="img/iconos/nueva-categoria.svg" alt="">
+            <span>Añadir categoría</span>
+        </button>
+
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="contenido-principal">
+
+        <header class="barra-superior">
+
+            <div class="ruta">
+                <span>Categorías</span>
+                <span id="ruta-categoria"></span>
+            </div>
+
+            <div class="buscador">
+                <img src="img/iconos/buscar.svg" alt="">
+                <input type="search" id="campo-buscar" placeholder="Buscar en todas las categorías...">
+            </div>
+
+            <button type="button" id="boton-anadir-sitio" class="boton-principal" disabled>
+                <img src="img/iconos/anadir-sitio.svg" alt="">
+                <span>Añadir sitio</span>
+            </button>
+
+        </header>
+
+        <main class="contenido">
+
+            <section class="cabecera-categoria">
+
+                <span id="icono-categoria" class="icono-categoria"></span>
+
+                <div>
+                    <h2 id="titulo-categoria">Selecciona una categoría</h2>
+                    <p id="contador-sitios" class="subtitulo"></p>
+                </div>
+
+            </section>
+
+            <section class="caja-tabla">
+
+                <table class="tabla-sitios">
+
+                    <thead>
+                        <tr>
+                            <th>Sitio</th>
+                            <th>Usuario</th>
+                            <th>Contraseña</th>
+                            <th>Seguridad</th>
+                            <th>Creado</th>
+                            <th class="columna-acciones">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Vacío porque index.js añade aquí los sitios de la categoría elegida -->
+                    <tbody id="filas-sitios"></tbody>
+
+                </table>
+
+                <p id="mensaje-sin-sitios" class="mensaje-sin-sitios">No hay sitios en esta categoría.</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Popup: nueva categoría -->
+    <dialog id="popup-categoria" class="popup">
+
+        <form id="formulario-categoria" novalidate>
+
+            <div class="popup-cabecera">
+
+                <div>
+                    <h2>Nueva categoría</h2>
+                    <p class="popup-subtitulo">Agrupa todos tus sitios para encotrarlos más rápido</p>
+                </div>
+
+                <button type="button" id="boton-cerrar-popup" class="boton-icono">
+                    <img src="img/iconos/cerrar.svg" alt="Cerrar">
+                </button>
+
+            </div>
+
+            <label for="campo-nombre-categoria">Nombre <span class="obligatorio">*</span></label>
+            <input type="text" id="campo-nombre-categoria" placeholder="Ejemplo: Juegos">
+
+            <!-- Vacío porque index.js escribe aquí el error si el nombre está vacío -->
+            <p id="error-nombre-categoria" class="mensaje-error"></p>
+
+            <div class="popup-pie">
+                <button type="button" id="boton-cancelar-categoria" class="boton-secundario">Cancelar</button>
+                <button type="submit" class="boton-principal">Crear categoría</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>
