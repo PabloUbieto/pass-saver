@@ -1,0 +1,698 @@
+/* ==========================================
+Pass Saver - Estilos
+Diseño de todas las páginas
+========================================== */
+
+/* -- Variables -- */
+:root {
+    /* Colores */
+    --color-principal: #4F46E5;
+    --color-principal-oscuro: #4338CA;
+    --color-principal-claro: #EEF2FF;
+    --color-fondo: #F5F6FB;
+    --color-fondo-pagina: #EDF0F6;
+    --color-blanco: #FFFFFF;
+    --color-texto: #0F172A;
+    --color-texto-suave: #64748B;
+    --color-borde: #E2E8F0;
+    --color-error: #DC2626;
+    --color-error-claro: #FEF2F2;
+
+    /* Colores de Seguridad */
+    --color-fuerte: #15803D;
+    --color-fuerte-claro: #DCFCE7;
+    --color-media: #C2410C;
+    --color-media-claro: #FFEDD5;
+    --color-debil: #B91C1C;
+    --color-debil-claro: #FEE2E2;
+
+    /* Medidas */
+    --radio: 8px;
+    --radio-grande: 12px;
+    --ancho-menu: 260px;
+
+    /* Fuente (del sistema, no hay que cargarla) */
+    --fuente: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* -- Base -- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: 15px;
+    color: var(--color-texto);
+    background-color: var(--color-fondo-pagina);
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+/* -- Estructura de la página principal -- */
+.pagina-principal {
+    display: flex;
+    min-height: 100vh;
+}
+
+.contenido-principal {
+    flex: 1;
+}
+
+.contenido {
+    padding: 32px 40px;
+}
+
+/* -- Botones -- */
+.boton-principal,
+.boton-secundario,
+.boton-anadir-categoria {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radio);
+    font-family: var(--fuente);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton-principal {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+    border: 1px solid var(--color-principal);
+}
+
+.boton-principal:hover {
+    background-color: var(--color-principal-oscuro);
+}
+
+.boton-principal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boton-secundario {
+    color: var(--color-texto);
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+}
+
+.boton-secundario:hover {
+    background-color: var(--color-fondo);
+}
+
+.boton-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: var(--color-fondo);
+    border: none;
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+.boton-icono:hover {
+    background-color: var(--color-borde);
+}
+
+.boton-principal img,
+.boton-secundario img,
+.boton-anadir-categoria img,
+.boton-icono img {
+    width: 18px;
+    height: 18px;
+}
+
+/* -- Menú lateral -- */
+.menu-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: var(--ancho-menu);
+    padding: 24px 16px;
+    background-color: var(--color-blanco);
+    border-right: 1px solid var(--color-borde);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.logo-imagen {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-nombre {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.logo-subtitulo {
+    font-size: 12px;
+    color: var(--color-texto-suave);
+}
+
+.menu-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+}
+
+.menu-cabecera h2 {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+}
+
+.contador {
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-texto-suave);
+    background-color: var(--color-fondo);
+    border-radius: 20px;
+}
+
+.lista-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.boton-anadir-categoria {
+    width: 100%;
+    color: var(--color-principal);
+    background-color: var(--color-principal-claro);
+    border: 1px dashed var(--color-principal);
+}
+
+.boton-anadir-categoria:hover {
+    background-color: var(--color-blanco);
+}
+
+/* -- Categorías (las crea index.js) -- */
+.categoria {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+.categoria:hover {
+    background-color: var(--color-fondo);
+}
+
+.categoria-activa {
+    background-color: var(--color-principal-claro);
+}
+
+.categoria-activa .categoria-nombre {
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+.categoria-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-principal);
+    background-color: var(--color-principal-claro);
+    border-radius: var(--radio);
+}
+
+.categoria-nombre {
+    flex: 1;
+}
+
+.boton-borrar-categoria {
+    display: flex;
+    padding: 4px;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.boton-borrar-categoria:hover {
+    background-color: var(--color-error-claro);
+}
+
+.boton-borrar-categoria img {
+    width: 16px;
+    height: 16px;
+}
+
+/* -- Barra superior -- */
+.barra-superior {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 40px;
+    background-color: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.ruta {
+    display: flex;
+    gap: 8px;
+    color: var(--color-texto-suave);
+}
+
+#ruta-categoria {
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 360px;
+    margin-left: auto;
+    padding: 0 12px;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.buscador img {
+    width: 18px;
+    height: 18px;
+}
+
+.buscador input {
+    flex: 1;
+    padding: 10px 0;
+    font-family: var(--fuente);
+    font-size: 14px;
+    border: none;
+    outline: none;
+}
+
+/* -- Cabecera de la categoría -- */
+.cabecera-categoria {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.icono-categoria {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-principal);
+    background-color: var(--color-principal-claro);
+    border-radius: var(--radio-grande);
+}
+
+.cabecera-categoria h2 {
+    font-size: 28px;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+/* -- Tabla de sitios -- */
+.caja-tabla {
+    overflow: hidden;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+}
+
+.tabla-sitios {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-sitios th {
+    padding: 14px 20px;
+    font-size: 13px;
+    text-align: left;
+    color: var(--color-texto-suave);
+    background-color: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-sitios td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-sitios .columna-acciones {
+    text-align: right;
+}
+
+/* -- Filas de sitios (las crea index.js) -- */
+.fila-sitio:hover {
+    background-color: var(--color-fondo);
+}
+
+.sitio-celda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sitio-inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+    border-radius: var(--radio);
+}
+
+.sitio-nombre {
+    font-weight: bold;
+}
+
+.sitio-url {
+    font-size: 12px;
+    color: var(--color-texto-suave);
+}
+
+.contrasena-celda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.contrasena-oculta {
+    min-width: 120px;
+    padding: 6px 10px;
+    font-family: monospace;
+    color: var(--color-texto-suave);
+    background-color: var(--color-fondo);
+    border-radius: 6px;
+}
+
+.boton-mini {
+    display: flex;
+    padding: 6px;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.boton-mini:hover {
+    background-color: var(--color-fondo);
+}
+
+.boton-mini img {
+    width: 16px;
+    height: 16px;
+}
+
+.etiqueta-seguridad {
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+.seguridad-fuerte {
+    color: var(--color-fuerte);
+    background-color: var(--color-fuerte-claro);
+}
+
+.seguridad-media {
+    color: var(--color-media);
+    background-color: var(--color-media-claro);
+}
+
+.seguridad-debil {
+    color: var(--color-debil);
+    background-color: var(--color-debil-claro);
+}
+
+.sitio-fecha {
+    color: var(--color-texto-suave);
+}
+
+.celda-acciones {
+    text-align: right;
+}
+
+.boton-accion {
+    padding: 0;
+    margin-left: 6px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.boton-accion img {
+    width: 34px;
+    height: 34px;
+}
+
+.mensaje-sin-sitios {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+/* -- Popup (nueva categoría) -- */
+.popup {
+    width: 440px;
+    padding: 24px;
+    border: none;
+    border-radius: var(--radio-grande);
+}
+
+.popup-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.popup-cabecera h2 {
+    font-size: 20px;
+}
+
+.popup-subtitulo {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+.popup-pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* -- Formularios (popup y sitio.html) -- */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--fuente);
+    font-size: 14px;
+    color: var(--color-texto);
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--color-principal);
+}
+
+.obligatorio {
+    color: var(--color-error);
+}
+
+.mensaje-error {
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--color-error);
+}
+
+/* Lo añade el JavaScript al campo que tiene error */
+.campo-con-error {
+    border-color: var(--color-error);
+}
+
+/* -- Página del formulario (sitio.html) -- */
+.enlace-volver {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    font-weight: bold;
+    color: var(--color-texto-suave);
+    text-decoration: none;
+}
+
+.enlace-volver:hover {
+    color: var(--color-principal);
+}
+
+.enlace-volver img {
+    width: 18px;
+    height: 18px;
+}
+
+.pagina-sitio .logo {
+    margin-bottom: 0;
+}
+
+.contenido-formulario {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.titulo-pagina {
+    margin: 8px 0 24px;
+    font-size: 28px;
+}
+
+.caja-formulario {
+    padding: 28px;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+}
+
+.campo {
+    min-height: 92px;
+    margin-bottom: 6px;
+}
+
+.formulario-pie {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.nota-campos-obligatorios {
+    margin-right: auto;
+    font-size: 13px;
+    color: var(--color-texto-suave);
+}
+
+/* -- Panel lateral del formulario (generador y consejos) -- */
+.disposicion-formulario {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.disposicion-formulario .caja-formulario {
+    flex: 1;
+}
+
+.panel-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 300px;
+}
+
+.caja-panel {
+    padding: 20px;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+}
+
+.caja-panel h2 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.panel-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.control-longitud {
+    padding: 0;
+    margin-bottom: 12px;
+    border: none;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.casilla {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+.boton-generar {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.lista-consejos {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+.lista-consejos li {
+    margin-bottom: 6px;
+}
