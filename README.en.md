@@ -22,20 +22,22 @@ Pass Saver is a web application to store and organize credentials. Each account 
 
 The final goal is to encrypt passwords in the browser itself with a master password, so the server never knows them.
 
+Project for the Web Development in Client Environment module · Higher Vocational Degree in Web Application Development (DAW) · Centro San Valero.
+
 ## Roadmap
 
 **Data management**
 
-- [ ] View, create and delete categories
-- [ ] View the sites of each category
-- [ ] Add and delete sites
+- [x] View, create and delete categories
+- [x] View the sites of each category
+- [x] Add and delete sites
 - [ ] Open each site's URL in a new tab
 
 **User experience**
 
-- [ ] Form validation when leaving each field
-- [ ] Strong password generator
-- [ ] Site search
+- [x] Form validation when leaving each field
+- [x] Strong password generator
+- [x] Category and site search
 - [ ] Icon for each category
 
 **Security**
@@ -45,6 +47,47 @@ The final goal is to encrypt passwords in the browser itself with a master passw
 ## Tech stack
 
 HTML5 · CSS3 · JavaScript (ES6+) · Fetch API · Node.js · Express · Sequelize · SQLite · Git and GitHub
+
+## Project structure
+
+```
+pass-saver/
+├── config/, db/, src/    Server: REST API and database (course skeleton)
+├── index.js              Server entry point
+├── assets/branding/      README logos
+└── www/                  Client application
+    ├── index.html        Main page: categories, sites and search
+    ├── sitio.html        Form to add a site
+    ├── css/              Styles
+    ├── img/iconos/       SVG icons
+    └── js/
+        ├── api.js        API class: server requests with fetch
+        ├── index.js      Main page logic
+        └── sitio.js      Form and generator logic
+```
+
+## Getting started
+
+Requirements: [Node.js](https://nodejs.org) (LTS version).
+
+1. Install dependencies and create the database (first time only):
+
+   ```bash
+   npm install
+   npm run db:init
+   ```
+
+2. Start the API (`http://localhost:3000`):
+
+   ```bash
+   npm start
+   ```
+
+3. In another terminal, start the app (`http://localhost:8080`):
+
+   ```bash
+   npm run www
+   ```
 
 ## Notice
 
@@ -57,3 +100,9 @@ Pablo Ubieto Foncillas ([@PabloUbieto](https://github.com/PabloUbieto))
 ## License
 
 The original code of this project is released under the [MIT license](LICENSE). The server (REST API and database) is based on the skeleton provided in the course and is not covered by this license.
+
+---
+
+<p align="center">
+  2nd year DAW · Centro San Valero · 2026/2027 · Web Development in Client Environment
+</p>
